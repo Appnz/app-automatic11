@@ -1,0 +1,11 @@
+services:
+  automatic1111:
+    build: .
+    ports: ["7860:7860"]
+    environment:
+      APPNZ_API_KEY: ${APPNZ_API_KEY:-}
+      APPNZ_BASE_URL: ${APPNZ_BASE_URL:-https://app.nz}
+    volumes:
+      - webui-data:/webui/models
+volumes:
+  webui-data:
